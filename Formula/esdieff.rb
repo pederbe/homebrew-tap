@@ -1,8 +1,8 @@
 class Esdieff < Formula
   desc "SDF toolkit for connected-device models"
   homepage "https://esdieff.com"
-  url "https://github.com/pederbe/esdieff/releases/download/v0.5.2/esdieff-aarch64-apple-darwin.tar.xz"
-  sha256 "ce73b5036a57bd0c4376b09a17627da42219c90a98fc32c4aa434f0fdc3a3c94"
+  url "https://github.com/pederbe/esdieff/releases/download/v0.6.0/esdieff-aarch64-apple-darwin.tar.xz"
+  sha256 "7f086cbfc3f598bfb5752b87a1e9bedda9a5f0cb381eb840a966ddb65c47a0ba"
   license any_of: ["MIT", "Apache-2.0"]
 
   on_macos do
@@ -12,12 +12,12 @@ class Esdieff < Formula
 
   on_linux do
     on_intel do
-      url "https://github.com/pederbe/esdieff/releases/download/v0.5.2/esdieff-x86_64-unknown-linux-gnu.tar.xz"
-      sha256 "22bfc20605e8805f7e56b536854739ecffdbacd51abf8e46b874f375abd7fd98"
+      url "https://github.com/pederbe/esdieff/releases/download/v0.6.0/esdieff-x86_64-unknown-linux-gnu.tar.xz"
+      sha256 "9e33abefdf31069cbe153be8a2d276ea5903b11db46898df59ef4a3005d2ef1c"
     end
     on_arm do
-      url "https://github.com/pederbe/esdieff/releases/download/v0.5.2/esdieff-aarch64-unknown-linux-gnu.tar.xz"
-      sha256 "2ee21e5d6649204520f7254c69364775496db82148bf27caa4b0566857d323ca"
+      url "https://github.com/pederbe/esdieff/releases/download/v0.6.0/esdieff-aarch64-unknown-linux-gnu.tar.xz"
+      sha256 "609c22b9b04e4195499df3e8e21af64c2ace54d33495a23f2af2972f70a4f7ab"
     end
   end
 
