@@ -8,27 +8,27 @@ class Udpstp < Formula
   homepage "https://udpstp.com"
   license any_of: ["MIT", "Apache-2.0"]
 
-  base = "https://github.com/pederbe/udpstp/releases/download/v0.4.2/udpstp-v0.4.2"
+  base = "https://github.com/pederbe/udpstp/releases/download/v0.4.3/udpstp-v0.4.3"
 
   on_macos do
     on_arm do
       url "#{base}-aarch64-apple-darwin.tar.gz"
-      sha256 "8a931a39d23e3a276562f3d46db06779d7356e89cf7acfa9fb1c897387f59658"
+      sha256 "29b69f0faebb5fda22c144123bb1826d05104216f452b496f056b277a06d1370"
     end
     on_intel do
       url "#{base}-x86_64-apple-darwin.tar.gz"
-      sha256 "ab33b894d52a0eb369d4f6fd3c6c35b372135a285a32c6e12fb1540a6106e7ed"
+      sha256 "6937116be6adbfae021d6257177367a8fe520c73b082a53fff6e505b9ef707c2"
     end
   end
 
   on_linux do
     on_arm do
       url "#{base}-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "2f3952f1b7863310e26ed205952b80d2a649bb9e58052aac656226bca10f87a1"
+      sha256 "abd21b350ff4798c03f7671caa7739984d8e2e1d6db2f4393250043a1c098d41"
     end
     on_intel do
       url "#{base}-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "c14b54909b26238049d1c53d3b1fe533c5e5a66bc953262d844dcd42ee0f899e"
+      sha256 "b4d4421553b2b7838a23e7644d113ca6742d878845f1369b4bb486b5fe063bf8"
     end
   end
 
