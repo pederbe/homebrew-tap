@@ -99,7 +99,7 @@ jobs:
         with:
           name: esdieff-recipe
           path: ${{ runner.temp }}/candidate
-      - uses: Homebrew/actions/setup-homebrew@8f7ee6bcc045d8ec1a9177445a0ace186f166508 # main
+      - uses: Homebrew/actions/setup-homebrew@9938643fc0d849caeb9950072e7d54294e160eb2 # main
         with:
           stable: true
       - name: Check formula, install, upgrade, exercise and remove the retained binary
