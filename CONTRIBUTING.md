@@ -41,3 +41,8 @@ have [dedicated](.github/workflows/update-esdieff.yml)
 Preserve installation, upgrade and removal checks. A failed update must leave
 the previous recipe available. Keep historical release files available for
 existing installations. Inspect the failed workflow's output before retrying.
+
+If the udpstp updater fails, times out or is cancelled, the [udpstp alert
+workflow](.github/workflows/udpstp-alerts.yml) opens an issue in this tap and
+notifies the maintainer. Check the linked run and the published formula before
+retrying the update.
