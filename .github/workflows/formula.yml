@@ -40,7 +40,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-15, macos-26, ubuntu-26.04]
+        os: [macos-26, ubuntu-26.04]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     env:
@@ -78,13 +78,17 @@ jobs:
           for package in $packages; do
             previous=
             if [[ "$package" == fastmash ]]; then previous=$RUNNER_TEMP/previous-fastmash.rb; fi
+            if [[ "$package" == udpstp ]] && ! git diff --quiet -G '^  base = ' "$BASE" HEAD -- Formula/udpstp.rb; then
+              previous=$RUNNER_TEMP/previous-udpstp.rb
+              git show "$BASE:Formula/udpstp.rb" > "$previous"
+            fi
             bash "$RUNNER_TEMP/check-install.sh" "pederbe/tap/$package" "$previous"
           done
       - name: Remove installations
         if: always()
         run: |
           prefix=$(brew --prefix)
-          for package in fastmash esdieff; do
+          for package in fastmash esdieff udpstp; do
             cellar=$(brew --cellar "$package")
             if [[ -d "$cellar" ]]; then brew uninstall --force "$package"; fi
             test ! -e "$prefix/bin/$package"

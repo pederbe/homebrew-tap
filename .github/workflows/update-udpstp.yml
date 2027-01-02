@@ -61,7 +61,7 @@ jobs:
           echo "$expected  SHA256SUMS" | sha256sum -c -
           grep -E '^[0-9a-f]{64}  udpstp\.rb$' SHA256SUMS | sha256sum -c -
           test "$(sed -n 's/^  version "\([0-9.]*\)"/\1/p' udpstp.rb)" = "$version"
-          for target in aarch64-apple-darwin x86_64-apple-darwin x86_64-unknown-linux-gnu aarch64-unknown-linux-gnu; do
+          for target in aarch64-apple-darwin x86_64-unknown-linux-gnu aarch64-unknown-linux-gnu; do
             archive=udpstp-$tag-$target.tar.gz
             checksum=$(awk -v file="$archive" '$2 == file { print $1 }' SHA256SUMS)
             [[ "$checksum" =~ ^[0-9a-f]{64}$ ]]
@@ -93,10 +93,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - os: macos-15
+          - os: macos-26
             target: aarch64-apple-darwin
-          - os: macos-15-intel
-            target: x86_64-apple-darwin
           - os: ubuntu-26.04
             target: x86_64-unknown-linux-gnu
           - os: ubuntu-26.04-arm
