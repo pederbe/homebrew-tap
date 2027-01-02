@@ -6,13 +6,12 @@
 class Udpstp < Formula
   desc "IP-Layer Capacity measurement with UDPSTP (RFC 9946)"
   homepage "https://udpstp.com"
+  base = "https://github.com/pederbe/udpstp/releases/download/v0.4.7/udpstp-v0.4.7"
+  url "#{base}-aarch64-apple-darwin.tar.gz"
+  sha256 "595674eae4124d660d6e2ed8876f910d56319c818f334d3a33e268e5e2d7db9f"
   license any_of: ["MIT", "Apache-2.0"]
 
-  base = "https://github.com/pederbe/udpstp/releases/download/v0.4.7/udpstp-v0.4.7"
-
   on_macos do
-    url "#{base}-aarch64-apple-darwin.tar.gz"
-    sha256 "595674eae4124d660d6e2ed8876f910d56319c818f334d3a33e268e5e2d7db9f"
     depends_on arch: :arm64
   end
 
